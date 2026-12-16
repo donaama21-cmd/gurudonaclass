@@ -1,0 +1,1889 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GURUDONA — Berbagi Untuk Pendidikan | Dona Arianty, S.Pd.</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        deepgreen: '#34483D',
+                        sage: '#829783',
+                        cream: '#F4F0E7',
+                        gold: '#B99B70',
+                        charcoal: '#242926',
+                        warmwhite: '#FAF8F4'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Kustomisasi halus untuk pengalaman baca yang nyaman dan elegan */
+        body {
+            background-color: #FAF8F4;
+            color: #242926;
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, h3, .font-editorial {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+        .fade-in {
+            animation: fadeIn 0.45s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F4F0E7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #829783;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #34483D;
+        }
+        .glass-nav {
+            background: rgba(250, 248, 244, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-sage/30 selection:text-deepgreen">
+
+    <!-- ==================== NOTIFIKASI TOAST ==================== -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ==================== HEADER & NAVIGASI UTAMA ==================== -->
+    <header class="sticky top-0 z-50 glass-nav border-b border-sage/20 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Logo -->
+                <a href="#beranda" onclick="navigateTo('beranda')" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-11 h-11 rounded-2xl bg-deepgreen text-cream flex items-center justify-center shadow-sm group-hover:bg-gold transition-colors duration-300">
+                        <span class="font-serif font-bold text-xl tracking-wider">GD</span>
+                    </div>
+                    <div>
+                        <span class="font-serif font-bold text-xl tracking-tight text-deepgreen block leading-none">GURUDONA</span>
+                        <span class="text-[11px] font-medium tracking-widest uppercase text-sage mt-1 block">Berbagi Untuk Pendidikan</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center space-x-1">
+                    <button onclick="navigateTo('beranda')" data-nav="beranda" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-deepgreen bg-cream transition-all">Beranda</button>
+                    <button onclick="navigateTo('tentang')" data-nav="tentang" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-charcoal/80 hover:text-deepgreen hover:bg-cream/60 transition-all">Tentang Saya</button>
+                    <button onclick="navigateTo('praktik')" data-nav="praktik" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-charcoal/80 hover:text-deepgreen hover:bg-cream/60 transition-all">Praktik Baik</button>
+                    <button onclick="navigateTo('perangkat')" data-nav="perangkat" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-charcoal/80 hover:text-deepgreen hover:bg-cream/60 transition-all">Perangkat Ajar</button>
+                    <button onclick="navigateTo('galeri')" data-nav="galeri" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-charcoal/80 hover:text-deepgreen hover:bg-cream/60 transition-all">Galeri Kegiatan</button>
+                    <button onclick="navigateTo('artikel')" data-nav="artikel" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-charcoal/80 hover:text-deepgreen hover:bg-cream/60 transition-all">Artikel & Refleksi</button>
+                    <button onclick="navigateTo('kontak')" data-nav="kontak" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-charcoal/80 hover:text-deepgreen hover:bg-cream/60 transition-all">Kontak</button>
+                </nav>
+
+                <!-- Tombol Admin Cepat & Mobile Menu Button -->
+                <div class="flex items-center gap-2">
+                    <button onclick="toggleAdminModal()" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium border border-gold/40 text-deepgreen bg-cream/70 hover:bg-gold hover:text-white transition-all shadow-sm" title="Dashboard Pengelolaan Konten">
+                        <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i>
+                        <span>Ruang Admin</span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl text-deepgreen hover:bg-cream focus:outline-none" aria-label="Buka Menu">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-warmwhite border-b border-sage/20 px-4 pt-2 pb-5 space-y-1 shadow-lg">
+            <button onclick="navigateTo('beranda'); toggleMobileMenu()" data-nav="beranda" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-deepgreen bg-cream">Beranda</button>
+            <button onclick="navigateTo('tentang'); toggleMobileMenu()" data-nav="tentang" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-charcoal/80 hover:bg-cream">Tentang Saya</button>
+            <button onclick="navigateTo('praktik'); toggleMobileMenu()" data-nav="praktik" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-charcoal/80 hover:bg-cream">Praktik Baik</button>
+            <button onclick="navigateTo('perangkat'); toggleMobileMenu()" data-nav="perangkat" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-charcoal/80 hover:bg-cream">Perangkat Ajar</button>
+            <button onclick="navigateTo('galeri'); toggleMobileMenu()" data-nav="galeri" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-charcoal/80 hover:bg-cream">Galeri Kegiatan</button>
+            <button onclick="navigateTo('artikel'); toggleMobileMenu()" data-nav="artikel" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-charcoal/80 hover:bg-cream">Artikel & Refleksi</button>
+            <button onclick="navigateTo('kontak'); toggleMobileMenu()" data-nav="kontak" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-charcoal/80 hover:bg-cream">Kontak</button>
+            <div class="pt-2 border-t border-sage/20">
+                <button onclick="toggleAdminModal(); toggleMobileMenu()" class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-medium bg-deepgreen text-cream">
+                    <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+                    <span>Masuk Dashboard Admin</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== KONTEN UTAMA (SPA SECTIONS) ==================== -->
+    <main class="min-h-screen">
+
+        <!-- ==================== 1. BERANDA (HOME) ==================== -->
+        <section id="section-beranda" class="page-section fade-in">
+            <!-- Hero Section -->
+            <div class="relative overflow-hidden bg-gradient-to-b from-cream via-cream/70 to-warmwhite pt-10 pb-16 lg:pt-16 lg:pb-24 border-b border-sage/15">
+                <!-- Dekorasi halus -->
+                <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-sage/10 blur-3xl pointer-events-none"></div>
+                <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-gold/10 blur-3xl pointer-events-none"></div>
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                        <!-- Kolom Teks Sambutan -->
+                        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-gold/30 shadow-sm">
+                                <span class="w-2 h-2 rounded-full bg-gold"></span>
+                                <span class="text-xs font-semibold tracking-wider uppercase text-deepgreen">Ruang Inspirasi Guru · Portofolio Pendidik</span>
+                            </div>
+
+                            <h1 class="text-4xl sm:text-5xl lg:text-[3.35rem] font-bold text-deepgreen leading-[1.15]">
+                                Berbagi Praktik Baik, <span class="italic font-normal text-gold">Menginspirasi</span> Masa Depan.
+                            </h1>
+
+                            <p class="text-base sm:text-lg text-charcoal/80 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                                "Selamat datang di ruang berbagi dan inspirasi pendidikan. Di sini, saya berbagi pengalaman, praktik baik, perangkat pembelajaran, serta cerita kecil tentang perjalanan mendampingi anak-anak belajar dan bertumbuh."
+                            </p>
+
+                            <!-- Identitas Singkat -->
+                            <div class="pt-1 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 text-sm text-deepgreen">
+                                <span class="font-serif font-semibold text-lg">Dona Arianty, S.Pd.</span>
+                                <span class="hidden sm:inline text-sage">•</span>
+                                <span class="px-3 py-1 rounded-lg bg-sage/15 text-deepgreen font-medium">Guru Sekolah Dasar & Pegiat Literasi Kelas</span>
+                            </div>
+
+                            <!-- 2 Tombol Aksi Utama -->
+                            <div class="pt-3 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                                <button onclick="navigateTo('praktik')" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-deepgreen text-cream font-medium text-sm shadow-md hover:bg-deepgreen/90 hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2">
+                                    <span>Jelajahi Praktik Baik</span>
+                                    <i data-lucide="arrow-right" class="w-4 h-4 text-gold"></i>
+                                </button>
+                                <button onclick="navigateTo('perangkat')" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-white text-deepgreen border border-sage/40 font-medium text-sm shadow-sm hover:bg-cream hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2">
+                                    <i data-lucide="book-open" class="w-4 h-4 text-gold"></i>
+                                    <span>Koleksi Perangkat Ajar</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Kolom Foto Profil Estetik -->
+                        <div class="lg:col-span-5 flex justify-center">
+                            <div class="relative w-full max-w-sm sm:max-w-md">
+                                <!-- Bingkai dekoratif belakang -->
+                                <div class="absolute inset-0 bg-sage/25 rounded-[2.25rem] rotate-3 transform transition-transform duration-500 hover:rotate-6"></div>
+                                <div class="relative bg-white p-3.5 rounded-[2.25rem] shadow-xl border border-gold/20">
+                                    <div class="aspect-[4/5] rounded-[1.75rem] overflow-hidden bg-cream relative">
+                                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80" 
+                                             onerror="this.src='https://placehold.co/600x750/34483D/F4F0E7?text=Ibu+Dona+Arianty,+S.Pd.'"
+                                             alt="Dona Arianty, S.Pd. - Guru Sekolah Dasar" 
+                                             class="w-full h-full object-cover object-center">
+                                        <div class="absolute inset-0 bg-gradient-to-t from-deepgreen/60 via-transparent to-transparent"></div>
+                                        <div class="absolute bottom-4 left-4 right-4 text-white">
+                                            <p class="font-serif italic text-sm text-cream/90">"Mengajar dengan hati, menumbuhkan budi pekerti."</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Floating Badge -->
+                                <div class="absolute -bottom-5 -left-4 sm:-left-6 bg-white px-4 py-3 rounded-2xl shadow-lg border border-cream flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-gold/15 text-gold flex items-center justify-center">
+                                        <i data-lucide="award" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-bold text-deepgreen">Pendidik Inspiratif</p>
+                                        <p class="text-[11px] text-charcoal/70">Kurikulum Merdeka & Pembelajaran Mendalam</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistik Ringkas -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-10">
+                <div class="bg-white rounded-3xl shadow-md border border-sage/20 p-6 sm:p-8 grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+                    <div class="p-2">
+                        <p id="stat-perangkat" class="font-serif text-3xl sm:text-4xl font-bold text-deepgreen">24+</p>
+                        <p class="text-xs sm:text-sm font-medium text-charcoal/70 mt-1">Perangkat Ajar Siap Pakai</p>
+                    </div>
+                    <div class="p-2 border-l border-sage/15">
+                        <p id="stat-praktik" class="font-serif text-3xl sm:text-4xl font-bold text-deepgreen">12</p>
+                        <p class="text-xs sm:text-sm font-medium text-charcoal/70 mt-1">Praktik Baik Kelas</p>
+                    </div>
+                    <div class="p-2 lg:border-l border-sage/15">
+                        <p id="stat-artikel" class="font-serif text-3xl sm:text-4xl font-bold text-deepgreen">18</p>
+                        <p class="text-xs sm:text-sm font-medium text-charcoal/70 mt-1">Artikel & Refleksi Guru</p>
+                    </div>
+                    <div class="p-2 border-l border-sage/15">
+                        <p id="stat-kunjungan" class="font-serif text-3xl sm:text-4xl font-bold text-gold">1.482</p>
+                        <p class="text-xs sm:text-sm font-medium text-charcoal/70 mt-1">Kunjungan Sahabat Guru</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pilar Utama Website -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-gold">Eksplorasi Ruang Belajar</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-deepgreen mt-2">Apa yang Bisa Anda Temukan di Sini?</h2>
+                    <p class="text-sm sm:text-base text-charcoal/75 mt-3">Dirancang agar rekan sejawat, orang tua murid, dan pemerhati pendidikan dapat saling belajar dan bertumbuh bersama.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Card 1 -->
+                    <div onclick="navigateTo('praktik')" class="cursor-pointer group bg-white rounded-3xl p-8 border border-sage/20 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                        <div class="w-14 h-14 rounded-2xl bg-cream text-deepgreen flex items-center justify-center mb-6 group-hover:bg-deepgreen group-hover:text-cream transition-colors">
+                            <i data-lucide="sparkles" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-deepgreen mb-3">Praktik Baik Mengajar</h3>
+                        <p class="text-sm text-charcoal/75 leading-relaxed mb-5">Kisah nyata penerapan pembelajaran mendalam, disiplin positif, dan diferensiasi di ruang kelas Sekolah Dasar lengkap dengan langkah serta dampaknya.</p>
+                        <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-gold group-hover:translate-x-1 transition-transform">
+                            Pelajari Pengalaman <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </span>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div onclick="navigateTo('perangkat')" class="cursor-pointer group bg-white rounded-3xl p-8 border border-sage/20 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                        <div class="w-14 h-14 rounded-2xl bg-cream text-deepgreen flex items-center justify-center mb-6 group-hover:bg-deepgreen group-hover:text-cream transition-colors">
+                            <i data-lucide="folder-open" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-deepgreen mb-3">Perpustakaan Perangkat Ajar</h3>
+                        <p class="text-sm text-charcoal/75 leading-relaxed mb-5">Unduh gratis Modul Ajar, ATP, LKPD kreatif, bahan ajar interaktif, serta instrumen asesmen SD yang telah diujicobakan di kelas.</p>
+                        <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-gold group-hover:translate-x-1 transition-transform">
+                            Buka Perpustakaan <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </span>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div onclick="navigateTo('galeri')" class="cursor-pointer group bg-white rounded-3xl p-8 border border-sage/20 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                        <div class="w-14 h-14 rounded-2xl bg-cream text-deepgreen flex items-center justify-center mb-6 group-hover:bg-deepgreen group-hover:text-cream transition-colors">
+                            <i data-lucide="camera" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-deepgreen mb-3">Cerita dalam Bingkai</h3>
+                        <p class="text-sm text-charcoal/75 leading-relaxed mb-5">Dokumentasi hangat momen kebersamaan, eksperimen sains sederhana, diskusi kelompok, dan pameran karya peserta didik.</p>
+                        <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-gold group-hover:translate-x-1 transition-transform">
+                            Lihat Galeri Foto <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cuplikan Praktik Baik & Artikel Terbaru di Beranda -->
+            <div class="bg-cream/60 py-20 border-t border-sage/15">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+                        <div>
+                            <span class="text-xs font-semibold uppercase tracking-widest text-gold">Karya & Catatan Terbaru</span>
+                            <h2 class="text-3xl font-bold text-deepgreen mt-1">Inspirasi dari Ruang Kelas</h2>
+                        </div>
+                        <button onclick="navigateTo('artikel')" class="text-sm font-semibold text-deepgreen hover:text-gold flex items-center gap-1 transition-colors">
+                            Lihat Semua Tulisan <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <div id="home-featured-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Diisi otomatis via JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Banner Ajakan Kolaborasi -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <div class="bg-deepgreen rounded-[2.5rem] p-8 sm:p-14 text-center relative overflow-hidden shadow-xl">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-gold/15 rounded-full -mr-16 -mt-16 blur-2xl"></div>
+                    <div class="relative z-10 max-w-2xl mx-auto space-y-5">
+                        <span class="inline-block px-4 py-1 rounded-full bg-white/10 text-gold text-xs font-semibold tracking-wider uppercase">Mari Terhubung</span>
+                        <h2 class="text-3xl sm:text-4xl font-bold text-cream">Mari Berbagi Inspirasi Pendidikan</h2>
+                        <p class="text-cream/85 text-sm sm:text-base leading-relaxed">
+                            "Karena setiap pengalaman baik layak dibagikan, dan setiap guru memiliki cerita berharga untuk menginspirasi sesama pendidik maupun orang tua."
+                        </p>
+                        <div class="pt-3 flex flex-wrap justify-center gap-4">
+                            <button onclick="navigateTo('kontak')" class="px-7 py-3.5 rounded-2xl bg-gold text-deepgreen font-semibold text-sm hover:bg-cream transition-colors shadow-md">
+                                Sapa & Ajak Kolaborasi
+                            </button>
+                            <button onclick="navigateTo('tentang')" class="px-7 py-3.5 rounded-2xl bg-white/10 text-cream border border-cream/25 font-medium text-sm hover:bg-white/20 transition-colors">
+                                Kenali Perjalanan Saya
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. TENTANG SAYA ==================== -->
+        <section id="section-tentang" class="page-section hidden fade-in py-14 sm:py-20">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Header Section -->
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-gold">Profil Pendidik</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-deepgreen mt-2">Mengenal Lebih Dekat</h2>
+                    <p class="text-charcoal/75 text-sm sm:text-base mt-3">Perjalanan pengabdian, nilai-nilai pendidikan, dan dedikasi dalam membersamai tumbuh kembang peserta didik Sekolah Dasar.</p>
+                </div>
+
+                <!-- Profil Utama -->
+                <div class="bg-white rounded-[2rem] p-6 sm:p-10 lg:p-12 shadow-sm border border-sage/20 mb-12">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                        <div class="lg:col-span-4">
+                            <div class="aspect-[4/5] rounded-3xl overflow-hidden shadow-md border-4 border-cream">
+                                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80" 
+                                     onerror="this.src='https://placehold.co/500x625/34483D/F4F0E7?text=Dona+Arianty,+S.Pd.'"
+                                     alt="Dona Arianty, S.Pd." class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                        <div class="lg:col-span-8 space-y-5">
+                            <div>
+                                <span class="px-3 py-1 rounded-full bg-cream text-deepgreen text-xs font-semibold">Guru Kelas Sekolah Dasar</span>
+                                <h3 class="text-2xl sm:text-3xl font-bold text-deepgreen mt-3">Dona Arianty, S.Pd.</h3>
+                                <p class="text-gold font-medium text-sm sm:text-base mt-1">Pendidik Sekolah Dasar · Penggerak Komunitas Belajar · Penulis Perangkat Ajar</p>
+                            </div>
+                            <p class="text-charcoal/80 text-sm sm:text-base leading-relaxed">
+                                Assalamu'alaikum warahmatullahi wabarakatuh dan salam hangat untuk seluruh sahabat pendidik, orang tua murid, serta pengunjung ruang digital ini. Saya adalah seorang guru Sekolah Dasar yang percaya bahwa ruang kelas bukan sekadar tempat mentransfer materi pelajaran, melainkan taman tempat benih rasa ingin tahu, empati, dan kepercayaan diri anak-anak dirawat dengan penuh kasih sayang.
+                            </p>
+                            <p class="text-charcoal/80 text-sm sm:text-base leading-relaxed">
+                                Melalui platform <strong>GURUDONA — Berbagi Untuk Pendidikan</strong>, saya mendokumentasikan jejak langkah pembelajaran di kelas, menyusun perangkat ajar yang kontekstual, serta berbagi praktik baik agar dapat bermanfaat lebih luas bagi dunia pendidikan dasar di Indonesia.
+                            </p>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                                <div class="p-4 rounded-2xl bg-cream/60 border border-sage/15">
+                                    <p class="text-xs font-semibold uppercase tracking-wider text-sage">Fokus Keahlian</p>
+                                    <p class="text-sm font-medium text-deepgreen mt-1">Pembelajaran Mendalam (Deep Learning), Literasi-Numerasi SD, & Disiplin Positif</p>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-cream/60 border border-sage/15">
+                                    <p class="text-xs font-semibold uppercase tracking-wider text-sage">Peran Aktif</p>
+                                    <p class="text-sm font-medium text-deepgreen mt-1">Narasumber Berbagi Praktik Baik KKG & Penyusun Modul Ajar Kurikulum Merdeka</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kotak Khusus: Filosofi Mengajar Saya -->
+                <div class="bg-deepgreen text-cream rounded-[2rem] p-8 sm:p-12 shadow-lg mb-12 relative overflow-hidden">
+                    <div class="absolute top-4 right-8 text-gold/20 font-serif text-9xl leading-none select-none">”</div>
+                    <div class="relative z-10 max-w-3xl mx-auto text-center space-y-4">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 text-gold text-xs font-semibold uppercase tracking-widest">
+                            <i data-lucide="heart-handshake" class="w-4 h-4"></i>
+                            <span>Filosofi Mengajar Saya</span>
+                        </div>
+                        <blockquote class="font-serif italic text-xl sm:text-2xl lg:text-[1.65rem] leading-relaxed text-cream">
+                            "Setiap anak memiliki potensi, ritme belajar, dan keistimewaan masing-masing. Tugas seorang guru bukan sekadar menyampaikan pengetahuan di papan tulis, tetapi menghadirkan pengalaman belajar yang bermakna, hangat, menyenangkan, serta memberi ruang aman bagi setiap anak untuk berani mencoba dan bertumbuh menjadi versi terbaik dirinya."
+                        </blockquote>
+                        <p class="text-gold font-medium text-sm pt-2">— Dona Arianty, S.Pd.</p>
+                    </div>
+                </div>
+
+                <!-- Riwayat Pendidikan, Pengalaman & Penghargaan -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Riwayat Pendidikan -->
+                    <div class="bg-white rounded-3xl p-7 border border-sage/20 shadow-sm">
+                        <div class="w-12 h-12 rounded-2xl bg-cream text-deepgreen flex items-center justify-center mb-5">
+                            <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-deepgreen mb-4">Riwayat Pendidikan</h4>
+                        <ul class="space-y-4 text-sm">
+                            <li class="border-l-2 border-gold pl-4">
+                                <p class="font-semibold text-deepgreen">S1 Pendidikan Guru Sekolah Dasar (PGSD)</p>
+                                <p class="text-charcoal/70 text-xs mt-0.5">Fakultas Ilmu Pendidikan · Lulus dengan Predikat Sangat Memuaskan</p>
+                            </li>
+                            <li class="border-l-2 border-sage pl-4">
+                                <p class="font-semibold text-deepgreen">Pendidikan Profesi Guru (PPG)</p>
+                                <p class="text-charcoal/70 text-xs mt-0.5">Sertifikasi Pendidik Profesional Guru Kelas SD</p>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Pengalaman & Kompetensi -->
+                    <div class="bg-white rounded-3xl p-7 border border-sage/20 shadow-sm">
+                        <div class="w-12 h-12 rounded-2xl bg-cream text-deepgreen flex items-center justify-center mb-5">
+                            <i data-lucide="briefcase" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-deepgreen mb-4">Pengalaman & Pengembangan</h4>
+                        <ul class="space-y-4 text-sm">
+                            <li class="border-l-2 border-gold pl-4">
+                                <p class="font-semibold text-deepgreen">Guru Kelas Sekolah Dasar</p>
+                                <p class="text-charcoal/70 text-xs mt-0.5">Berpengalaman mendampingi pembelajaran Fase A, Fase B, dan Fase C</p>
+                            </li>
+                            <li class="border-l-2 border-sage pl-4">
+                                <p class="font-semibold text-deepgreen">Penggerak Komunitas Belajar & Kurikulum Merdeka</p>
+                                <p class="text-charcoal/70 text-xs mt-0.5">Aktif memfasilitasi lokakarya pembelajaran berdiferensiasi dan asesmen formatif</p>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Apresiasi & Karya -->
+                    <div class="bg-white rounded-3xl p-7 border border-sage/20 shadow-sm">
+                        <div class="w-12 h-12 rounded-2xl bg-cream text-deepgreen flex items-center justify-center mb-5">
+                            <i data-lucide="trophy" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-deepgreen mb-4">Apresiasi & Kegiatan</h4>
+                        <ul class="space-y-4 text-sm">
+                            <li class="border-l-2 border-gold pl-4">
+                                <p class="font-semibold text-deepgreen">Penulis Karya Praktik Baik Pendidikan</p>
+                                <p class="text-charcoal/70 text-xs mt-0.5">Publikasi inovasi media pembelajaran konkret dan proyek P5 di tingkat gugus/kabupaten</p>
+                            </li>
+                            <li class="border-l-2 border-sage pl-4">
+                                <p class="font-semibold text-deepgreen">Pembina Literasi & Sains Cilik</p>
+                                <p class="text-charcoal/70 text-xs mt-0.5">Mendampingi siswa dalam festival literasi dan pameran karya kreatif sekolah</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. PRAKTIK BAIK (BEST PRACTICES) ==================== -->
+        <section id="section-praktik" class="page-section hidden fade-in py-14 sm:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-gold">Dokumentasi Pengalaman Nyata</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-deepgreen mt-2">Praktik Baik Pembelajaran</h2>
+                    <p class="text-charcoal/75 text-sm sm:text-base mt-3">Kumpulan cerita pengalaman mengajar di kelas lengkap dengan latar belakang, strategi pelaksanaan, hasil bagi murid, hingga refleksi guru.</p>
+                </div>
+
+                <!-- Filter Kategori Praktik Baik -->
+                <div id="praktik-filters" class="flex flex-wrap justify-center gap-2.5 mb-12">
+                    <button onclick="filterPraktik('Semua')" data-cat="Semua" class="praktik-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-deepgreen text-cream shadow-sm transition-all">Semua Kategori</button>
+                    <button onclick="filterPraktik('Pembelajaran Mendalam')" data-cat="Pembelajaran Mendalam" class="praktik-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-charcoal/80 border border-sage/30 hover:bg-cream transition-all">Pembelajaran Mendalam</button>
+                    <button onclick="filterPraktik('Pembelajaran Kreatif')" data-cat="Pembelajaran Kreatif" class="praktik-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-charcoal/80 border border-sage/30 hover:bg-cream transition-all">Pembelajaran Kreatif</button>
+                    <button onclick="filterPraktik('Disiplin Positif')" data-cat="Disiplin Positif" class="praktik-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-charcoal/80 border border-sage/30 hover:bg-cream transition-all">Disiplin Positif</button>
+                    <button onclick="filterPraktik('Pembelajaran Berdiferensiasi')" data-cat="Pembelajaran Berdiferensiasi" class="praktik-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-charcoal/80 border border-sage/30 hover:bg-cream transition-all">Pembelajaran Berdiferensiasi</button>
+                    <button onclick="filterPraktik('Projek & Kolaborasi')" data-cat="Projek & Kolaborasi" class="praktik-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-charcoal/80 border border-sage/30 hover:bg-cream transition-all">Projek & Kolaborasi</button>
+                    <button onclick="filterPraktik('Refleksi Pembelajaran')" data-cat="Refleksi Pembelajaran" class="praktik-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-charcoal/80 border border-sage/30 hover:bg-cream transition-all">Refleksi Pembelajaran</button>
+                </div>
+
+                <!-- Grid Kartu Praktik Baik -->
+                <div id="praktik-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Diisi via JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. PERANGKAT AJAR (PERPUSTAKAAN DIGITAL) ==================== -->
+        <section id="section-perangkat" class="page-section hidden fade-in py-14 sm:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-gold">Perpustakaan Digital Terbuka</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-deepgreen mt-2">Koleksi Perangkat Ajar</h2>
+                    <p class="text-charcoal/75 text-sm sm:text-base mt-3">Silakan telusuri, pratinjau, dan unduh perangkat pembelajaran yang telah disusun untuk mendukung kegiatan belajar mengajar di Sekolah Dasar.</p>
+                </div>
+
+                <!-- Kotak Pencarian & Filter -->
+                <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-sage/20 mb-10">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+                        <!-- Search Bar -->
+                        <div class="md:col-span-5 relative">
+                            <i data-lucide="search" class="w-4 h-4 text-sage absolute left-4 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="search-perangkat" oninput="renderPerangkat()" placeholder="Cari judul modul, LKPD, atau materi..." 
+                                   class="w-full pl-11 pr-4 py-3 rounded-2xl bg-warmwhite border border-sage/30 text-sm focus:outline-none focus:border-deepgreen transition-colors">
+                        </div>
+                        <!-- Filter Mata Pelajaran -->
+                        <div class="md:col-span-4">
+                            <select id="filter-mapel" onchange="renderPerangkat()" class="w-full px-4 py-3 rounded-2xl bg-warmwhite border border-sage/30 text-sm text-charcoal focus:outline-none focus:border-deepgreen">
+                                <option value="Semua">Semua Mata Pelajaran</option>
+                                <option value="Matematika">Matematika</option>
+                                <option value="Bahasa Indonesia">Bahasa Indonesia</option>
+                                <option value="IPAS">IPAS (Ilmu Pengetahuan Alam & Sosial)</option>
+                                <option value="Pendidikan Pancasila">Pendidikan Pancasila</option>
+                                <option value="Seni Budaya">Seni & Budaya</option>
+                            </select>
+                        </div>
+                        <!-- Filter Jenis Dokumen -->
+                        <div class="md:col-span-3">
+                            <select id="filter-jenis" onchange="renderPerangkat()" class="w-full px-4 py-3 rounded-2xl bg-warmwhite border border-sage/30 text-sm text-charcoal focus:outline-none focus:border-deepgreen">
+                                <option value="Semua">Semua Jenis Dokumen</option>
+                                <option value="Modul Ajar">Modul Ajar</option>
+                                <option value="ATP">Alur Tujuan Pembelajaran (ATP)</option>
+                                <option value="LKPD">LKPD</option>
+                                <option value="Bahan Ajar">Bahan Ajar</option>
+                                <option value="Media Pembelajaran">Media Pembelajaran</option>
+                                <option value="Soal & Asesmen">Soal & Asesmen</option>
+                                <option value="Presentasi">Presentasi Pembelajaran</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Quick Filter Pills Kelas / Fase -->
+                    <div class="flex flex-wrap items-center gap-2 mt-4 pt-4 border-t border-sage/15">
+                        <span class="text-xs font-medium text-charcoal/60 mr-1">Filter Fase/Kelas:</span>
+                        <button onclick="setFaseFilter('Semua')" data-fase="Semua" class="fase-btn px-3 py-1 rounded-xl text-xs font-medium bg-deepgreen text-cream">Semua Fase</button>
+                        <button onclick="setFaseFilter('Fase A (Kelas 1-2)')" data-fase="Fase A (Kelas 1-2)" class="fase-btn px-3 py-1 rounded-xl text-xs font-medium bg-cream text-deepgreen hover:bg-sage/20">Fase A (Kelas 1–2)</button>
+                        <button onclick="setFaseFilter('Fase B (Kelas 3-4)')" data-fase="Fase B (Kelas 3-4)" class="fase-btn px-3 py-1 rounded-xl text-xs font-medium bg-cream text-deepgreen hover:bg-sage/20">Fase B (Kelas 3–4)</button>
+                        <button onclick="setFaseFilter('Fase C (Kelas 5-6)')" data-fase="Fase C (Kelas 5-6)" class="fase-btn px-3 py-1 rounded-xl text-xs font-medium bg-cream text-deepgreen hover:bg-sage/20">Fase C (Kelas 5–6)</button>
+                    </div>
+                </div>
+
+                <!-- Grid Kartu Perangkat Ajar -->
+                <div id="perangkat-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Diisi via JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. GALERI KEGIATAN (3 CAROUSEL + LIGHTBOX) ==================== -->
+        <section id="section-galeri" class="page-section hidden fade-in py-14 sm:py-20">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-gold">Cerita dalam Bingkai</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-deepgreen mt-2">Galeri Kegiatan & Kebersamaan</h2>
+                    <p class="text-charcoal/75 text-sm sm:text-base mt-3">Momen kecil yang menyimpan kenangan besar dalam perjalanan mendampingi anak-anak belajar dan bertumbuh.</p>
+                </div>
+
+                <!-- Tab Pilihan 3 Kategori Carousel -->
+                <div class="flex flex-wrap justify-center gap-3 mb-10">
+                    <button onclick="switchGalleryCategory('kebersamaan')" id="tab-gal-kebersamaan" class="gal-tab-btn px-5 py-3 rounded-2xl text-xs sm:text-sm font-semibold bg-deepgreen text-cream shadow-md transition-all flex items-center gap-2">
+                        <i data-lucide="heart" class="w-4 h-4 text-gold"></i>
+                        <span>A. Momen Kebersamaan</span>
+                    </button>
+                    <button onclick="switchGalleryCategory('pembelajaran')" id="tab-gal-pembelajaran" class="gal-tab-btn px-5 py-3 rounded-2xl text-xs sm:text-sm font-semibold bg-white text-deepgreen border border-sage/30 hover:bg-cream transition-all flex items-center gap-2">
+                        <i data-lucide="flask-conical" class="w-4 h-4 text-gold"></i>
+                        <span>B. Aktivitas Pembelajaran</span>
+                    </button>
+                    <button onclick="switchGalleryCategory('prestasi')" id="tab-gal-prestasi" class="gal-tab-btn px-5 py-3 rounded-2xl text-xs sm:text-sm font-semibold bg-white text-deepgreen border border-sage/30 hover:bg-cream transition-all flex items-center gap-2">
+                        <i data-lucide="star" class="w-4 h-4 text-gold"></i>
+                        <span>C. Kegiatan & Prestasi</span>
+                    </button>
+                </div>
+
+                <!-- Carousel Container Utama -->
+                <div id="carousel-wrapper" onmouseenter="pauseCarousel()" onmouseleave="resumeCarousel()" class="relative bg-white rounded-[2rem] p-3 sm:p-5 shadow-lg border border-sage/20">
+                    <div class="relative aspect-[16/10] sm:aspect-[16/9] rounded-[1.5rem] overflow-hidden bg-deepgreen">
+                        <img id="carousel-img" src="" alt="Dokumentasi Kegiatan" onclick="openLightbox()" class="w-full h-full object-cover cursor-zoom-in transition-transform duration-700 hover:scale-[1.02]">
+                        
+                        <!-- Overlay Gradasi & Caption -->
+                        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent p-6 sm:p-8 text-white pointer-events-none">
+                            <span id="carousel-badge" class="inline-block px-3 py-1 rounded-full bg-gold text-deepgreen text-xs font-bold mb-2">Momen Kebersamaan</span>
+                            <h3 id="carousel-title" class="text-xl sm:text-2xl font-bold text-white">Judul Kegiatan</h3>
+                            <p id="carousel-caption" class="text-xs sm:text-sm text-cream/90 mt-1 max-w-3xl">Keterangan kegiatan</p>
+                        </div>
+
+                        <!-- Tombol Perbesar -->
+                        <button onclick="openLightbox()" class="absolute top-4 right-4 px-3.5 py-2 rounded-xl bg-black/50 hover:bg-black/75 text-white text-xs font-medium backdrop-blur-sm flex items-center gap-1.5 transition-all">
+                            <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                            <span>Perbesar Foto</span>
+                        </button>
+
+                        <!-- Tombol Panah Kiri & Kanan -->
+                        <button onclick="prevSlide()" aria-label="Foto Sebelumnya" class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/85 hover:bg-white text-deepgreen shadow-md flex items-center justify-center transition-all">
+                            <i data-lucide="chevron-left" class="w-6 h-6"></i>
+                        </button>
+                        <button onclick="nextSlide()" aria-label="Foto Berikutnya" class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/85 hover:bg-white text-deepgreen shadow-md flex items-center justify-center transition-all">
+                            <i data-lucide="chevron-right" class="w-6 h-6"></i>
+                        </button>
+                    </div>
+
+                    <!-- Indikator Titik Halaman & Thumbnail Mini -->
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 px-2">
+                        <div id="carousel-dots" class="flex items-center gap-2">
+                            <!-- Dots via JS -->
+                        </div>
+                        <p class="text-xs text-charcoal/60 flex items-center gap-1.5">
+                            <i data-lucide="play-circle" class="w-3.5 h-3.5 text-sage"></i>
+                            <span>Geser otomatis aktif (arahkan kursor untuk menjeda)</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Catatan Privasi Anak -->
+                <div class="mt-8 p-4 sm:p-5 rounded-2xl bg-cream/80 border border-sage/25 flex items-start gap-3 text-xs sm:text-sm text-charcoal/80">
+                    <i data-lucide="shield-check" class="w-5 h-5 text-deepgreen shrink-0 mt-0.5"></i>
+                    <p>
+                        <strong>Catatan Perlindungan & Privasi Anak:</strong> Seluruh dokumentasi kegiatan peserta didik yang ditampilkan di ruang digital ini telah mendapatkan persetujuan orang tua/wali murid dan tidak mencantumkan data pribadi maupun identitas sensitif anak.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 6. ARTIKEL & REFLEKSI ==================== -->
+        <section id="section-artikel" class="page-section hidden fade-in py-14 sm:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-gold">Catatan Perjalanan Pendidik</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-deepgreen mt-2">Artikel & Refleksi Guru</h2>
+                    <p class="text-charcoal/75 text-sm sm:text-base mt-3">Gagasan, perenungan setelah mengajar, tantangan mengelola kelas, serta inspirasi sederhana dari keseharian di Sekolah Dasar.</p>
+                </div>
+
+                <div id="artikel-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Diisi via JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 7. KONTAK & KOLABORASI ==================== -->
+        <section id="section-kontak" class="page-section hidden fade-in py-14 sm:py-20">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-gold">Mari Terhubung</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-deepgreen mt-2">Kontak & Kolaborasi Pendidikan</h2>
+                    <p class="text-charcoal/75 text-sm sm:text-base mt-3">Punya pertanyaan seputar perangkat ajar, ingin berdiskusi tentang praktik baik kelas, atau mengundang kolaborasi kegiatan pendidikan? Silakan kirimkan pesan hangat Anda.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                    <!-- Informasi Kontak -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="bg-deepgreen text-cream rounded-[2rem] p-8 shadow-lg space-y-6">
+                            <h3 class="text-2xl font-bold text-cream">Ruang Dialog Terbuka</h3>
+                            <p class="text-sm text-cream/85 leading-relaxed">
+                                Saya sangat senang berjejaring dengan sesama guru SD, komunitas belajar, mahasiswa calon guru, maupun orang tua murid untuk saling bertukar inspirasi.
+                            </p>
+
+                            <div class="space-y-4 pt-2">
+                                <div class="flex items-start gap-3.5">
+                                    <div class="w-10 h-10 rounded-xl bg-white/10 text-gold flex items-center justify-center shrink-0">
+                                        <i data-lucide="mail" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-cream/70">Surel Profesional</p>
+                                        <p class="text-sm font-medium text-white">dona.arianty@gurudona.id</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-3.5">
+                                    <div class="w-10 h-10 rounded-xl bg-white/10 text-gold flex items-center justify-center shrink-0">
+                                        <i data-lucide="map-pin" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-cream/70">Lingkup Pengabdian</p>
+                                        <p class="text-sm font-medium text-white">Sekolah Dasar · Komunitas Belajar Guru</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-3.5">
+                                    <div class="w-10 h-10 rounded-xl bg-white/10 text-gold flex items-center justify-center shrink-0">
+                                        <i data-lucide="share-2" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-cream/70">Jejaring Sosial</p>
+                                        <div class="flex gap-3 mt-1.5">
+                                            <a href="javascript:void(0)" onclick="showToast('Membuka profil Instagram @gurudona.berbagi')" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-gold hover:text-deepgreen text-xs transition-colors">Instagram</a>
+                                            <a href="javascript:void(0)" onclick="showToast('Membuka kanal YouTube Ruang Inspirasi Guru Dona')" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-gold hover:text-deepgreen text-xs transition-colors">YouTube</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Formulir Pesan -->
+                    <div class="lg:col-span-7">
+                        <form id="contact-form" onsubmit="handleContactSubmit(event)" class="bg-white rounded-[2rem] p-7 sm:p-10 shadow-sm border border-sage/20 space-y-5">
+                            <h3 class="text-2xl font-bold text-deepgreen">Kirim Pesan atau Ajakan Kolaborasi</h3>
+                            
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-2">Nama Lengkap *</label>
+                                    <input type="text" id="contact-name" required placeholder="Contoh: Budi Santoso, S.Pd." class="w-full px-4 py-3 rounded-xl bg-warmwhite border border-sage/30 text-sm focus:outline-none focus:border-deepgreen">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-2">Peran / Instansi *</label>
+                                    <input type="text" id="contact-role" required placeholder="Contoh: Guru SD / Orang Tua / Mahasiswa" class="w-full px-4 py-3 rounded-xl bg-warmwhite border border-sage/30 text-sm focus:outline-none focus:border-deepgreen">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-2">Alamat Email *</label>
+                                    <input type="email" id="contact-email" required placeholder="nama@email.com" class="w-full px-4 py-3 rounded-xl bg-warmwhite border border-sage/30 text-sm focus:outline-none focus:border-deepgreen">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-2">Topik Pesan</label>
+                                    <select id="contact-topic" class="w-full px-4 py-3 rounded-xl bg-warmwhite border border-sage/30 text-sm focus:outline-none focus:border-deepgreen">
+                                        <option>Diskusi Praktik Baik Pembelajaran</option>
+                                        <option>Permintaan / Saran Perangkat Ajar</option>
+                                        <option>Undangan Narasumber / Kolaborasi KKG</option>
+                                        <option>Sapaan Hangat & Apresiasi</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-2">Pesan Anda *</label>
+                                <textarea id="contact-message" rows="4" required placeholder="Tuliskan pesan, cerita pengalaman, atau rencana kolaborasi Anda di sini..." class="w-full px-4 py-3 rounded-xl bg-warmwhite border border-sage/30 text-sm focus:outline-none focus:border-deepgreen"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-deepgreen text-cream font-semibold text-sm hover:bg-deepgreen/90 shadow-md transition-all flex items-center justify-center gap-2">
+                                <i data-lucide="send" class="w-4 h-4 text-gold"></i>
+                                <span>Kirim Pesan Sekarang</span>
+                            </button>
+
+                            <!-- Kotak Konfirmasi Terkirim -->
+                            <div id="contact-success" class="hidden p-4 rounded-2xl bg-sage/15 border border-sage text-deepgreen text-sm flex items-center gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-deepgreen shrink-0"></i>
+                                <div>
+                                    <p class="font-semibold">Terima kasih! Pesan Anda telah diterima.</p>
+                                    <p class="text-xs text-charcoal/80 mt-0.5">Ibu Dona Arianty akan segera meninjau dan membalas pesan Anda melalui email.</p>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-deepgreen text-cream/90 border-t border-sage/20 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-white/10">
+                <div class="md:col-span-5 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gold text-deepgreen flex items-center justify-center font-serif font-bold text-lg">GD</div>
+                        <div>
+                            <h3 class="font-serif font-bold text-lg text-white">GURUDONA</h3>
+                            <p class="text-xs text-gold">Berbagi Untuk Pendidikan</p>
+                        </div>
+                    </div>
+                    <p class="text-xs sm:text-sm text-cream/75 leading-relaxed max-w-md pt-1">
+                        Ruang Inspirasi Guru milik <strong>Dona Arianty, S.Pd.</strong> — Berbagi praktik baik, perangkat pembelajaran Sekolah Dasar, dan cerita kebersamaan untuk masa depan pendidikan yang lebih bermakna.
+                    </p>
+                </div>
+
+                <div class="md:col-span-4 space-y-2">
+                    <h4 class="text-xs font-semibold uppercase tracking-widest text-gold mb-3">Navigasi Cepat</h4>
+                    <div class="grid grid-cols-2 gap-2 text-xs sm:text-sm">
+                        <button onclick="navigateTo('beranda')" class="text-left hover:text-gold transition-colors">Beranda</button>
+                        <button onclick="navigateTo('tentang')" class="text-left hover:text-gold transition-colors">Tentang Saya</button>
+                        <button onclick="navigateTo('praktik')" class="text-left hover:text-gold transition-colors">Praktik Baik</button>
+                        <button onclick="navigateTo('perangkat')" class="text-left hover:text-gold transition-colors">Perangkat Ajar</button>
+                        <button onclick="navigateTo('galeri')" class="text-left hover:text-gold transition-colors">Galeri Kegiatan</button>
+                        <button onclick="navigateTo('artikel')" class="text-left hover:text-gold transition-colors">Artikel & Refleksi</button>
+                    </div>
+                </div>
+
+                <div class="md:col-span-3 space-y-3">
+                    <h4 class="text-xs font-semibold uppercase tracking-widest text-gold">Pengelolaan Konten</h4>
+                    <p class="text-xs text-cream/75">Khusus pemilik website untuk menambah praktik baik, mengunggah perangkat ajar, atau menulis artikel baru.</p>
+                    <button onclick="toggleAdminModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-gold hover:text-deepgreen text-xs font-medium transition-all">
+                        <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                        <span>Masuk Admin</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream/65">
+                <p>© 2026 GURUDONA — Ruang Inspirasi Guru · Dona Arianty, S.Pd. Hak Cipta Dilindungi.</p>
+                <p>Dibangun dengan hati untuk pendidikan Indonesia.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL 1: DETAIL PRAKTIK BAIK ==================== -->
+    <div id="modal-praktik" class="fixed inset-0 z-[70] hidden bg-black/60 backdrop-blur-sm overflow-y-auto p-4 sm:p-6">
+        <div class="min-h-full flex items-center justify-center">
+            <div class="bg-warmwhite w-full max-w-4xl rounded-[2rem] shadow-2xl border border-sage/30 overflow-hidden my-8 fade-in">
+                <div class="relative h-64 sm:h-80 bg-deepgreen">
+                    <img id="mp-img" src="" alt="Dokumentasi Praktik Baik" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-deepgreen via-deepgreen/40 to-transparent"></div>
+                    <button onclick="closeModal('modal-praktik')" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 text-deepgreen hover:bg-gold hover:text-white flex items-center justify-center shadow-md transition-colors">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                    <div class="absolute bottom-6 left-6 right-6 text-white">
+                        <span id="mp-cat" class="px-3 py-1 rounded-full bg-gold text-deepgreen text-xs font-bold">Kategori</span>
+                        <h3 id="mp-title" class="text-2xl sm:text-3xl font-bold mt-2">Judul Praktik Baik</h3>
+                        <p id="mp-meta" class="text-xs text-cream/85 mt-1">Kelas & Tanggal</p>
+                    </div>
+                </div>
+
+                <div class="p-6 sm:p-10 space-y-6 text-sm sm:text-base leading-relaxed text-charcoal/85">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="p-5 rounded-2xl bg-white border border-sage/20">
+                            <h4 class="font-bold text-deepgreen flex items-center gap-2 mb-2">
+                                <i data-lucide="help-circle" class="w-4 h-4 text-gold"></i> 1. Latar Belakang Permasalahan
+                            </h4>
+                            <p id="mp-bg" class="text-sm"></p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-white border border-sage/20">
+                            <h4 class="font-bold text-deepgreen flex items-center gap-2 mb-2">
+                                <i data-lucide="target" class="w-4 h-4 text-gold"></i> 2. Tujuan Kegiatan
+                            </h4>
+                            <p id="mp-goal" class="text-sm"></p>
+                        </div>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-white border border-sage/20">
+                        <h4 class="font-bold text-deepgreen flex items-center gap-2 mb-3">
+                            <i data-lucide="list-checks" class="w-4 h-4 text-gold"></i> 3. Strategi & Langkah Pelaksanaan
+                        </h4>
+                        <div id="mp-steps" class="text-sm space-y-2"></div>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-cream/70 border border-gold/30">
+                        <h4 class="font-bold text-deepgreen flex items-center gap-2 mb-2">
+                            <i data-lucide="trending-up" class="w-4 h-4 text-gold"></i> 4. Hasil & Dampak bagi Peserta Didik
+                        </h4>
+                        <p id="mp-impact" class="text-sm"></p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-deepgreen text-cream">
+                        <h4 class="font-bold text-gold flex items-center gap-2 mb-2">
+                            <i data-lucide="message-square-quote" class="w-4 h-4"></i> 5. Refleksi Guru
+                        </h4>
+                        <p id="mp-reflection" class="text-sm italic text-cream/90"></p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-sage/20">
+                        <button id="mp-download-btn" onclick="simulateDownload('Panduan_Praktik_Baik_GuruDona.pdf')" class="px-6 py-3 rounded-xl bg-deepgreen text-cream text-sm font-medium hover:bg-deepgreen/90 flex items-center gap-2 shadow-sm">
+                            <i data-lucide="download" class="w-4 h-4 text-gold"></i>
+                            <span>Unduh Panduan & Lampiran (PDF)</span>
+                        </button>
+                        <button onclick="closeModal('modal-praktik')" class="px-5 py-3 rounded-xl bg-cream text-deepgreen text-sm font-medium hover:bg-sage/20">Tutup</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 2: PRATINJAU PERANGKAT AJAR ==================== -->
+    <div id="modal-preview" class="fixed inset-0 z-[70] hidden bg-black/60 backdrop-blur-sm overflow-y-auto p-4 sm:p-6">
+        <div class="min-h-full flex items-center justify-center">
+            <div class="bg-white w-full max-w-3xl rounded-[2rem] shadow-2xl border border-sage/30 overflow-hidden my-8 fade-in">
+                <div class="bg-deepgreen text-cream px-6 py-5 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gold/20 text-gold flex items-center justify-center">
+                            <i data-lucide="file-text" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <span id="prev-badge" class="text-[11px] uppercase tracking-wider text-gold font-semibold">Modul Ajar · Fase B</span>
+                            <h3 id="prev-title" class="text-lg sm:text-xl font-bold text-white">Judul Perangkat Ajar</h3>
+                        </div>
+                    </div>
+                    <button onclick="closeModal('modal-preview')" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-5">
+                    <!-- Simulasi Lembar Dokumen -->
+                    <div class="bg-warmwhite border border-sage/30 rounded-2xl p-6 space-y-4 text-sm">
+                        <div class="border-b border-sage/20 pb-3 flex flex-wrap justify-between gap-2 text-xs text-charcoal/70">
+                            <span><strong>Penyusun:</strong> Dona Arianty, S.Pd.</span>
+                            <span><strong>Kurikulum:</strong> Kurikulum Merdeka (Pendekatan Deep Learning)</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-deepgreen mb-1">Deskripsi & Ringkasan Isi Dokumen:</h4>
+                            <p id="prev-desc" class="text-charcoal/80 leading-relaxed"></p>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-sage/20 space-y-2">
+                            <p class="font-semibold text-deepgreen text-xs uppercase tracking-wider">Cuplikan Struktur Dokumen:</p>
+                            <ul id="prev-outline" class="list-disc list-inside text-xs sm:text-sm text-charcoal/80 space-y-1"></ul>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                        <div class="flex flex-wrap gap-2">
+                            <button id="prev-dl-pdf" class="px-5 py-2.5 rounded-xl bg-deepgreen text-cream text-xs sm:text-sm font-medium hover:bg-deepgreen/90 flex items-center gap-2">
+                                <i data-lucide="file-down" class="w-4 h-4 text-gold"></i>
+                                <span>Unduh PDF</span>
+                            </button>
+                            <button id="prev-dl-doc" class="px-5 py-2.5 rounded-xl bg-cream text-deepgreen border border-sage/30 text-xs sm:text-sm font-medium hover:bg-sage/20 flex items-center gap-2">
+                                <i data-lucide="file-edit" class="w-4 h-4 text-deepgreen"></i>
+                                <span>Unduh Word (.docx)</span>
+                            </button>
+                        </div>
+                        <button onclick="closeModal('modal-preview')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm text-charcoal/70 hover:bg-cream">Tutup Pratinjau</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 3: BACA ARTIKEL ==================== -->
+    <div id="modal-artikel" class="fixed inset-0 z-[70] hidden bg-black/60 backdrop-blur-sm overflow-y-auto p-4 sm:p-6">
+        <div class="min-h-full flex items-center justify-center">
+            <div class="bg-white w-full max-w-3xl rounded-[2rem] shadow-2xl border border-sage/30 overflow-hidden my-8 fade-in">
+                <div class="relative h-56 sm:h-72 bg-deepgreen">
+                    <img id="art-img" src="" alt="Ilustrasi Artikel" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent"></div>
+                    <button onclick="closeModal('modal-artikel')" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 text-deepgreen hover:bg-gold hover:text-white flex items-center justify-center">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                    <div class="absolute bottom-5 left-6 right-6 text-white">
+                        <span id="art-tag" class="px-3 py-1 rounded-full bg-gold text-deepgreen text-xs font-bold">Refleksi</span>
+                        <h3 id="art-title" class="text-2xl sm:text-3xl font-bold mt-2">Judul Artikel</h3>
+                        <p id="art-date" class="text-xs text-cream/85 mt-1">Ditulis oleh Dona Arianty, S.Pd.</p>
+                    </div>
+                </div>
+                <div class="p-6 sm:p-10">
+                    <div id="art-body" class="space-y-4 text-sm sm:text-base text-charcoal/85 leading-relaxed"></div>
+                    <div class="mt-8 pt-5 border-t border-sage/20 flex items-center justify-between">
+                        <button onclick="shareArticle()" class="px-5 py-2.5 rounded-xl bg-cream text-deepgreen text-xs sm:text-sm font-medium hover:bg-gold hover:text-white transition-colors flex items-center gap-2">
+                            <i data-lucide="share-2" class="w-4 h-4"></i>
+                            <span>Salin Tautan Artikel</span>
+                        </button>
+                        <button onclick="closeModal('modal-artikel')" class="px-5 py-2.5 rounded-xl bg-deepgreen text-cream text-xs sm:text-sm font-medium">Selesai Membaca</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 4: LIGHTBOX GALERI ==================== -->
+    <div id="modal-lightbox" class="fixed inset-0 z-[80] hidden bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
+        <button onclick="closeModal('modal-lightbox')" class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center">
+            <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+        <div class="max-w-5xl w-full text-center space-y-4">
+            <img id="lb-img" src="" alt="Tampilan Penuh" class="max-h-[75vh] mx-auto rounded-2xl shadow-2xl object-contain">
+            <div class="text-white max-w-2xl mx-auto">
+                <h4 id="lb-title" class="font-serif text-xl font-bold text-gold"></h4>
+                <p id="lb-caption" class="text-sm text-cream/85 mt-1"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 5: DASHBOARD ADMIN (SIMULASI PENGELOLAAN) ==================== -->
+    <div id="modal-admin" class="fixed inset-0 z-[90] hidden bg-black/65 backdrop-blur-sm overflow-y-auto p-4 sm:p-6">
+        <div class="min-h-full flex items-center justify-center">
+            <div class="bg-warmwhite w-full max-w-4xl rounded-[2rem] shadow-2xl border border-gold/40 overflow-hidden my-8 fade-in">
+                <!-- Header Admin -->
+                <div class="bg-deepgreen text-cream px-6 py-5 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gold text-deepgreen flex items-center justify-center font-bold">
+                            <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg sm:text-xl font-bold text-white">Dashboard Admin — Ruang Inspirasi Guru</h3>
+                            <p class="text-xs text-gold">Selamat datang kembali, Ibu Dona Arianty, S.Pd.</p>
+                        </div>
+                    </div>
+                    <button onclick="toggleAdminModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <!-- Tab Menu Admin -->
+                <div class="bg-cream px-6 py-3 border-b border-sage/20 flex flex-wrap gap-2">
+                    <button onclick="switchAdminTab('ringkasan')" id="adm-tab-ringkasan" class="adm-tab px-4 py-2 rounded-xl text-xs font-semibold bg-deepgreen text-cream">1. Ringkasan</button>
+                    <button onclick="switchAdminTab('praktik')" id="adm-tab-praktik" class="adm-tab px-4 py-2 rounded-xl text-xs font-semibold bg-white text-deepgreen">2. + Praktik Baik</button>
+                    <button onclick="switchAdminTab('perangkat')" id="adm-tab-perangkat" class="adm-tab px-4 py-2 rounded-xl text-xs font-semibold bg-white text-deepgreen">3. + Perangkat Ajar</button>
+                    <button onclick="switchAdminTab('artikel')" id="adm-tab-artikel" class="adm-tab px-4 py-2 rounded-xl text-xs font-semibold bg-white text-deepgreen">4. + Artikel Refleksi</button>
+                </div>
+
+                <div class="p-6 sm:p-8">
+                    <!-- Tab 1: Ringkasan -->
+                    <div id="adm-panel-ringkasan" class="adm-panel space-y-6">
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                            <div class="bg-white p-4 rounded-2xl border border-sage/20 text-center">
+                                <p id="adm-count-praktik" class="text-2xl font-bold text-deepgreen">6</p>
+                                <p class="text-xs text-charcoal/70 mt-1">Praktik Baik</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-2xl border border-sage/20 text-center">
+                                <p id="adm-count-perangkat" class="text-2xl font-bold text-deepgreen">6</p>
+                                <p class="text-xs text-charcoal/70 mt-1">Perangkat Ajar</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-2xl border border-sage/20 text-center">
+                                <p id="adm-count-artikel" class="text-2xl font-bold text-deepgreen">4</p>
+                                <p class="text-xs text-charcoal/70 mt-1">Artikel & Refleksi</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-2xl border border-sage/20 text-center">
+                                <p class="text-2xl font-bold text-gold">9</p>
+                                <p class="text-xs text-charcoal/70 mt-1">Foto Galeri</p>
+                            </div>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border border-sage/20 text-sm text-charcoal/80 space-y-2">
+                            <p class="font-semibold text-deepgreen">Panduan Cepat Pengelolaan:</p>
+                            <p>Ibu Dona dapat menambahkan <strong>Praktik Baik baru</strong>, mengunggah <strong>Perangkat Ajar</strong>, maupun menerbitkan <strong>Artikel & Refleksi</strong> melalui tab di atas. Konten yang ditambahkan akan langsung tampil di halaman publik website ini.</p>
+                        </div>
+                    </div>
+
+                    <!-- Tab 2: Tambah Praktik Baik -->
+                    <form id="adm-panel-praktik" onsubmit="adminAddPraktik(event)" class="adm-panel hidden space-y-4">
+                        <h4 class="font-bold text-deepgreen text-lg">Publikasikan Praktik Baik Baru</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold mb-1">Judul Praktik Baik *</label>
+                                <input type="text" id="adm-pb-title" required placeholder="Contoh: Pojok Baca Interaktif Kelas 3" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sage/30 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold mb-1">Kategori *</label>
+                                <select id="adm-pb-cat" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sage/30 text-sm">
+                                    <option>Pembelajaran Mendalam</option>
+                                    <option>Pembelajaran Kreatif</option>
+                                    <option>Disiplin Positif</option>
+                                    <option>Pembelajaran Berdiferensiasi</option>
+                                    <option>Projek & Kolaborasi</option>
+                                    <option>Refleksi Pembelajaran</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold mb-1">Latar Belakang Permasalahan *</label>
+                            <textarea id="adm-pb-bg" rows="2" required placeholder="Ceritakan tantangan awal di kelas..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sage/30 text-sm"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold mb-1">Strategi & Hasil Dampak bagi Murid *</label>
+                            <textarea id="adm-pb-impact" rows="2" required placeholder="Jelaskan langkah singkat dan perubahan positif pada siswa..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sage/30 text-sm"></textarea>
+                        </div>
+                        <button type="submit" class="px-6 py-3 rounded-xl bg-deepgreen text-cream text-sm font-semibold hover:bg-deepgreen/90">Terbitkan Praktik Baik</button>
+                    </form>
+
+                    <!-- Tab 3: Tambah Perangkat Ajar -->
+                    <form id="adm-panel-perangkat" onsubmit="adminAddPerangkat(event)" class="adm-panel hidden space-y-4">
+                        <h4 class="font-bold text-deepgreen text-lg">Unggah Perangkat Ajar Baru</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold mb-1">Judul Perangkat Ajar *</label>
+                                <input type="text" id="adm-pa-title" required placeholder="Contoh: Modul Ajar Pecahan Senilai" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sage/30 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold mb-1">Mata Pelajaran *</label>
+                                <select id="adm-pa-mapel" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sage/30 text-sm">
+                                    <option>Matematika</option>
+                                    <option>Bahasa Indonesia</option>
+                                    <option>IPAS</option>
+                                    <option>Pendidikan Pancasila</option>
+                                    <option>Seni Budaya</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold mb-1">Jenis Dokumen *</label>
+                                <select id="adm-pa-jenis" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sage/30 text-sm">
+                                    <option>Modul Ajar</option>
+                                    <option>ATP</option>
+                                    <option>LKPD</option>
+                                    <option>Bahan Ajar</option>
+                                    <option>Media Pembelajaran</option>
+                                    <option>Soal & Asesmen</option>
+                                    <option>Presentasi</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold mb-1">Fase / Kelas *</label>
+                                <select id="adm-pa-fase" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sage/30 text-sm">
+                                    <option>Fase A (Kelas 1-2)</option>
+                                    <option>Fase B (Kelas 3-4)</option>
+                                    <option>Fase C (Kelas 5-6)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold mb-1">Keterangan Singkat Dokumen *</label>
+                            <textarea id="adm-pa-desc" rows="2" required placeholder="Jelaskan secara singkat isi dan tujuan perangkat ajar ini..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sage/30 text-sm"></textarea>
+                        </div>
+                        <button type="submit" class="px-6 py-3 rounded-xl bg-deepgreen text-cream text-sm font-semibold hover:bg-deepgreen/90">Simpan & Publikasikan Perangkat</button>
+                    </form>
+
+                    <!-- Tab 4: Tambah Artikel -->
+                    <form id="adm-panel-artikel" onsubmit="adminAddArtikel(event)" class="adm-panel hidden space-y-4">
+                        <h4 class="font-bold text-deepgreen text-lg">Tulis Artikel & Refleksi Baru</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold mb-1">Judul Tulisan *</label>
+                                <input type="text" id="adm-art-title" required placeholder="Contoh: Seni Mendengarkan Cerita Anak di Pagi Hari" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sage/30 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold mb-1">Topik / Label *</label>
+                                <input type="text" id="adm-art-tag" required value="Refleksi Mengajar" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sage/30 text-sm">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold mb-1">Isi Artikel / Refleksi *</label>
+                            <textarea id="adm-art-body" rows="4" required placeholder="Tuliskan pemikiran dan pengalaman mengajar Ibu Dona di sini..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sage/30 text-sm"></textarea>
+                        </div>
+                        <button type="submit" class="px-6 py-3 rounded-xl bg-deepgreen text-cream text-sm font-semibold hover:bg-deepgreen/90">Terbitkan Artikel</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // --- 1. DATA AWAL KONTEN WEBSITE ---
+        let praktikBaikData = [
+            {
+                id: 1,
+                title: "Belajar Pecahan Lewat 'Pasar Kue Mini' di Kelas",
+                category: "Pembelajaran Mendalam",
+                kelas: "Fase B · Kelas 4 SD",
+                image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80",
+                summary: "Mengubah konsep abstrak pecahan menjadi pengalaman nyata melalui simulasi berbagi dan memotong kue bersama kelompok.",
+                background: "Banyak siswa kelas 4 merasa kesulitan membandingkan nilai pecahan karena hanya membayangkan angka pembilang dan penyebut di papan tulis tanpa pemahaman konsep bagian dari keseluruhan.",
+                goal: "Membantu peserta didik memahami konsep pecahan senilai dan perbandingan pecahan secara konkret, bermakna, dan menyenangkan.",
+                steps: [
+                    "Siswa dibagi dalam kelompok kecil beranggotakan 4 orang dan menyiapkan replika kue berbahan kertas karton warna.",
+                    "Setiap kelompok mendapat kartu tantangan untuk membagi kue menjadi 2, 4, dan 8 bagian sama besar.",
+                    "Siswa melakukan transaksi tukar potongan kue senilai di 'Pasar Kue Mini' sambil mencatat temuan pada lembar eksplorasi.",
+                    "Presentasi kelompok dan penguatan konsep bersama guru."
+                ],
+                impact: "92% siswa mampu menjelaskan alasan mengapa 1/2 sama besar dengan 2/4 menggunakan bahasa mereka sendiri, dan suasana kelas menjadi sangat antusias.",
+                reflection: "Ketika anak-anak menyentuh dan mengalami langsung proses membagi, matematika tidak lagi terasa menakutkan, melainkan dekat dengan kehidupan sehari-hari mereka."
+            },
+            {
+                id: 2,
+                title: "Keyakinan Kelas: Menumbuhkan Disiplin dari Hati",
+                category: "Disiplin Positif",
+                kelas: "Fase B · Kelas 3 SD",
+                image: "https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=900&q=80",
+                summary: "Mengganti daftar larangan kaku menjadi kesepakatan nilai kebajikan yang dirumuskan bersama oleh seluruh warga kelas.",
+                background: "Peraturan kelas yang dibuat sepihak oleh guru sering kali hanya dipatuhi saat guru mengawasi, namun belum menumbuhkan kesadaran diri siswa.",
+                goal: "Membangun budaya positif kelas yang aman, saling menghargai, dan menumbuhkan tanggung jawab intrinsik pada peserta didik.",
+                steps: [
+                    "Berdiskusi hangat tentang 'Kelas Impian Kita' menggunakan sticky notes warna-warni.",
+                    "Mengelompokkan harapan siswa menjadi 4 nilai utama: Saling Menghormati, Peduli, Tanggung Jawab, dan Semangat Belajar.",
+                    "Menandatangani poster Keyakinan Kelas bersama sebagai bentuk komitmen.",
+                    "Melakukan refleksi mingguan setiap hari Jumat secara santai."
+                ],
+                impact: "Konflik kecil antarteman berkurang drastis, dan siswa saling mengingatkan dengan kalimat positif tanpa perlu teguran keras dari guru.",
+                reflection: "Anak-anak jauh lebih menghargai aturan yang lahir dari suara dan hati mereka sendiri."
+            },
+            {
+                id: 3,
+                title: "Papan Pilihan Belajar untuk Keberagaman Gaya Belajar",
+                category: "Pembelajaran Berdiferensiasi",
+                kelas: "Fase C · Kelas 5 SD",
+                image: "https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=900&q=80",
+                summary: "Memberikan kemerdekaan kepada murid untuk menunjukkan pemahaman materi IPAS melalui komik, poster, atau cerita lisan.",
+                background: "Setiap siswa memiliki kekuatan berbeda; ada yang gemar menggambar, ada yang lancar bercerita, dan ada yang suka menyusun rangkuman terstruktur.",
+                goal: "Memfasilitasi diferensiasi produk agar setiap anak dapat menunjukkan pemahaman terbaiknya tentang siklus air secara percaya diri.",
+                steps: [
+                    "Guru melakukan pemetaan kesiapan dan minat belajar siswa di awal topik.",
+                    "Menyediakan Papan Pilihan (Choice Board) berisi 3 opsi karya: Komik Sains, Poster Infografis, atau Presentasi Bermain Peran.",
+                    "Pendampingan bertahap sesuai kebutuhan masing-masing kelompok.",
+                    "Galeri Berjalan (Gallery Walk) untuk saling mengapresiasi karya teman."
+                ],
+                impact: "Siswa yang biasanya pemalu saat tes tertulis ternyata mampu menghasilkan komik sains yang sangat detail dan akurat secara konsep.",
+                reflection: "Keadilan dalam pendidikan bukan berarti menyamakan semua tugas, melainkan memberi ruang bagi setiap potensi untuk bersinar."
+            },
+            {
+                id: 4,
+                title: "Kartu Misteri Kata & Roda Cerita Kreatif",
+                category: "Pembelajaran Kreatif",
+                kelas: "Fase A · Kelas 2 SD",
+                image: "https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=900&q=80",
+                summary: "Media permainan edukatif sederhana untuk melatih keberanian merangkai kalimat dan bercerita di depan kelas.",
+                background: "Sebagian siswa kelas awal masih ragu saat diminta menyusun paragraf sederhana karena bingung memulai kalimat pertama.",
+                goal: "Menstimulasi imajinasi dan memperkaya kosakata Bahasa Indonesia melalui permainan yang menggembirakan.",
+                steps: [
+                    "Siswa memutar Roda Cerita yang berisi gambar tokoh, tempat, dan benda ajaib.",
+                    "Secara berpasangan, siswa merangkai 3–5 kalimat sederhana berdasarkan gambar yang muncul.",
+                    "Membacakan cerita dengan ekspresi di kursi 'Pendongeng Cilik'."
+                ],
+                impact: "Kemampuan menyusun kalimat efektif meningkat pesat dan anak-anak selalu menantikan jam pelajaran Bahasa Indonesia.",
+                reflection: "Bermain adalah bahasa alami anak-anak usia SD; ketika belajar dikemas seperti bermain, rasa takut salah pun hilang."
+            },
+            {
+                id: 5,
+                title: "Projek Kebun Herbal Sekolah & Jurnal Pengamatan",
+                category: "Projek & Kolaborasi",
+                kelas: "Fase C · Kelas 5 SD",
+                image: "https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=900&q=80",
+                summary: "Kolaborasi lintas mata pelajaran IPAS, Bahasa Indonesia, dan P5 melalui penanaman serta perawatan tanaman toga.",
+                background: "Kurangnya interaksi langsung siswa dengan lingkungan alam sekitar sekolah dan kepedulian terhadap tanaman obat keluarga.",
+                goal: "Menumbuhkan karakter gotong royong, bernalar kritis, dan kepedulian lingkungan melalui pembelajaran berbasis projek.",
+                steps: [
+                    "Observasi lahan kosong di sudut halaman sekolah dan perencanaan bersama.",
+                    "Menanam jahe, kunyit, serai, dan lidah buaya dalam pot daur ulang.",
+                    "Mengukur pertumbuhan tanaman setiap minggu dan menulis laporan pengamatan."
+                ],
+                impact: "Terbentuknya sudut kebun hijau yang asri dan meningkatnya rasa tanggung jawab piket penyiraman tanaman.",
+                reflection: "Merawat tanaman mengajarkan kesabaran dan ketekunan yang tidak bisa diajarkan hanya lewat buku teks."
+            },
+            {
+                id: 6,
+                title: "Jurnal Syukur & Roda Emosi Sebelum Belajar",
+                category: "Refleksi Pembelajaran",
+                kelas: "Semua Fase · Kelas 1–6 SD",
+                image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80",
+                summary: "Rutinitas 5 menit di pagi hari untuk mengenali perasaan siswa sebelum memasuki kegiatan inti pembelajaran.",
+                background: "Sering kali siswa membawa suasana hati dari rumah yang memengaruhi fokus belajar mereka di kelas.",
+                goal: "Melatih kesadaran diri (self-awareness) dan empati sosial emosional peserta didik.",
+                steps: [
+                    "Saat memasuki kelas, siswa menempelkan penjepit nama pada papan Roda Emosi (Senang, Tenang, Lelah, Sedih, Semangat).",
+                    "Guru menyapa secara personal siswa yang membutuhkan perhatian ekstra.",
+                    "Latihan pernapasan sadar (teknik STOP) selama 1 menit sebelum berdoa."
+                ],
+                impact: "Kelas terasa jauh lebih tenang, hangat, dan siswa merasa didengarkan serta diterima sepenuhnya oleh gurunya.",
+                reflection: "Hati yang tenang adalah pintu gerbang utama bagi pikiran yang siap menerima ilmu."
+            }
+        ];
+
+        let perangkatAjarData = [
+            {
+                id: 101,
+                title: "Modul Ajar Matematika: Pecahan Senilai & Perbandingan",
+                mapel: "Matematika",
+                jenis: "Modul Ajar",
+                fase: "Fase B (Kelas 3-4)",
+                desc: "Modul ajar lengkap berbasis pembelajaran mendalam menggunakan media konkret kue pecahan, dilengkapi rubrik asesmen formatif.",
+                outline: ["Informasi Umum & Profil Pelajar Pancasila", "Tujuan Pembelajaran & Pemahaman Bermakna", "Langkah Pembelajaran Eksploratif (3 Pertemuan)", "Lembar Kerja Kelompok & Rubrik Penilaian"]
+            },
+            {
+                id: 102,
+                title: "LKPD IPAS: Siklus Air dan Pelestarian Sumber Daya",
+                mapel: "IPAS",
+                jenis: "LKPD",
+                fase: "Fase C (Kelas 5-6)",
+                desc: "Lembar Kerja Peserta Didik interaktif dengan panduan eksperimen mini hujan dalam toples serta pertanyaan pemantik HOTS.",
+                outline: ["Petunjuk Eksperimen Mini Siklus Air", "Tabel Pengamatan Perubahan Wujud", "Pertanyaan Analisis & Refleksi Diri", "Tantangan Aksi Hemat Air di Rumah"]
+            },
+            {
+                id: 103,
+                title: "Bahan Ajar Bahasa Indonesia: Menulis Teks Narasi Sederhana",
+                mapel: "Bahasa Indonesia",
+                jenis: "Bahan Ajar",
+                fase: "Fase A (Kelas 1-2)",
+                desc: "Bahan bacaan bergambar penuh warna untuk membantu siswa kelas awal mengenal struktur awal, tengah, dan akhir cerita.",
+                outline: ["Mengenal Tokoh dan Latar Cerita", "Kosakata Baru Sehari-hari", "Contoh Cerita Pendek Bergambar", "Latihan Melengkapi Kalimat Rumpang"]
+            },
+            {
+                id: 104,
+                title: "ATP Pendidikan Pancasila: Keberagaman Budaya Indonesiaku",
+                mapel: "Pendidikan Pancasila",
+                jenis: "ATP",
+                fase: "Fase B (Kelas 3-4)",
+                desc: "Alur Tujuan Pembelajaran semester genap yang disusun sistematis dari pengenalan identitas diri hingga praktik toleransi di sekolah.",
+                outline: ["Capaian Pembelajaran Fase B", "Pemetaan Alur Tujuan Pembelajaran", "Alokasi Waktu & Dimensi Profil Lulusan", "Rekomendasi Aktivitas Bermakna"]
+            },
+            {
+                id: 105,
+                title: "Media Pembelajaran Interaktif: Roda Cerita & Kartu Kata",
+                mapel: "Bahasa Indonesia",
+                jenis: "Media Pembelajaran",
+                fase: "Fase A (Kelas 1-2)",
+                desc: "Templat siap cetak (print-ready) kartu ilustrasi tokoh, latar, dan benda untuk permainan merangkai cerita di kelas.",
+                outline: ["24 Kartu Ilustrasi Siap Cetak", "Templat Papan Roda Cerita", "Panduan Penggunaan untuk Guru", "Variasi Permainan Kelompok"]
+            },
+            {
+                id: 106,
+                title: "Soal & Asesmen Sumatif IPAS: Ekosistem & Rantai Makanan",
+                mapel: "IPAS",
+                jenis: "Soal & Asesmen",
+                fase: "Fase C (Kelas 5-6)",
+                desc: "Paket instrumen asesmen lengkap dengan kisi-kisi, soal berbasis studi kasus lingkungan, kunci jawaban, dan pedoman penskoran.",
+                outline: ["Kisi-Kisi Penulisan Soal", "15 Soal Pilihan Ganda Kontekstual", "5 Soal Uraian Pemecahan Masalah", "Kunci Jawaban & Rubrik Penskoran"]
+            }
+        ];
+
+        let artikelData = [
+            {
+                id: 201,
+                title: "Ketika Kelas Menjadi Ruang Aman untuk Bertanya",
+                tag: "Refleksi Mengajar",
+                date: "12 Desember 2026",
+                image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80",
+                excerpt: "Sering kali kita mengukur keberhasilan mengajar dari seberapa cepat anak menjawab dengan benar, padahal keberanian mereka bertanya adalah tanda pikiran yang sedang bekerja.",
+                content: [
+                    "Pagi itu, seorang siswa di barisan belakang mengangkat tangan dengan ragu. Ia bertanya hal yang sangat sederhana, namun membuat seisi kelas terdiam sejenak: 'Bu, kalau awan itu berat karena penuh air, kenapa tidak langsung jatuh ke bawah?'",
+                    "Pertanyaan itu mengingatkan saya bahwa rasa ingin tahu anak-anak Sekolah Dasar adalah anugerah luar biasa. Sebagai guru, respons pertama kita sangat menentukan apakah benih rasa ingin tahu itu akan tumbuh atau justru padam karena takut dianggap keliru.",
+                    "Sejak saat itu, saya membiasakan adanya 'Papan Pertanyaan Hebat' di sudut kelas. Setiap pertanyaan yang belum sempat terjawab hari ini kita tempel bersama untuk dicari jawabannya pada pertemuan berikutnya. Kelas pun berubah menjadi ruang dialog yang hidup dan penuh kehangatan."
+                ]
+            },
+            {
+                id: 202,
+                title: "Menerapkan Pembelajaran Mendalam (Deep Learning) di Sekolah Dasar",
+                tag: "Inspirasi Pendidikan",
+                date: "28 November 2026",
+                image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80",
+                excerpt: "Pembelajaran mendalam bukan berarti materi yang rumit, melainkan mengajak anak memahami makna di balik setiap konsep dengan penuh kesadaran dan kegembiraan.",
+                content: [
+                    "Dalam keseharian di Sekolah Dasar, istilah pembelajaran mendalam (deep learning) berpusat pada tiga prinsip utama: berkesadaran (mindful), bermakna (meaningful), dan menggembirakan (joyful).",
+                    "Anak-anak tidak sekadar menghafal definisi gaya gesek atau pecahan, tetapi diajak mengamati mengapa sol sepatu dibuat beralur, atau bagaimana membagi bekal makanan secara adil dengan teman sebangku.",
+                    "Ketika pembelajaran terhubung dengan pengalaman nyata anak, ingatan mereka bertahan jauh lebih lama dan nilai-nilai karakter pun tumbuh secara alami."
+                ]
+            },
+            {
+                id: 203,
+                title: "Senyum di Gerbang Sekolah: Investasi Emosi Terbaik di Pagi Hari",
+                tag: "Budaya Positif",
+                date: "10 November 2026",
+                image: "https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=900&q=80",
+                excerpt: "Menyambut siswa dengan sapaan hangat dan kontak mata di pagi hari menciptakan jembatan kepercayaan sebelum pelajaran dimulai.",
+                content: [
+                    "Sepuluh menit sebelum bel masuk berbunyi adalah momen paling berharga bagi saya. Berdiri di depan pintu kelas, menyapa setiap anak dengan menyebut namanya, dan menanyakan kabar sederhana membuat anak merasa kehadirannya dinantikan.",
+                    "Dari sapaan singkat itu, guru bisa langsung menangkap siapa anak yang sedang bersemangat dan siapa yang mungkin sedang menyimpan kesedihan dari rumah.",
+                    "Hubungan emosional yang hangat antara guru dan murid adalah fondasi terkuat bagi terciptanya pembelajaran yang efektif."
+                ]
+            }
+        ];
+
+        const galeriData = {
+            kebersamaan: [
+                {
+                    img: "https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=1200&q=80",
+                    badge: "A. Momen Kebersamaan",
+                    title: "Lingkaran Pagi & Berbagi Cerita Akhir Pekan",
+                    caption: "Suasana hangat di awal pekan saat siswa saling menyapa dan berbagi cerita kebaikan yang dilakukan di rumah."
+                },
+                {
+                    img: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=80",
+                    badge: "A. Momen Kebersamaan",
+                    title: "Perayaan Hari Guru & Apresiasi Karya Kelas",
+                    caption: "Kebersamaan penuh syukur dan keceriaan merayakan proses belajar bersama seluruh warga kelas."
+                },
+                {
+                    img: "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=1200&q=80",
+                    badge: "A. Momen Kebersamaan",
+                    title: "Membaca Nyaring Bersama di Sudut Literasi",
+                    caption: "Menumbuhkan kecintaan pada buku melalui sesi membaca nyaring interaktif sebelum pulang sekolah."
+                }
+            ],
+            pembelajaran: [
+                {
+                    img: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1200&q=80",
+                    badge: "B. Aktivitas Pembelajaran",
+                    title: "Eksplorasi Matematika dengan Media Konkret",
+                    caption: "Siswa berdiskusi dalam kelompok kecil untuk memecahkan tantangan pecahan menggunakan alat peraga."
+                },
+                {
+                    img: "https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=1200&q=80",
+                    badge: "B. Aktivitas Pembelajaran",
+                    title: "Diskusi Kelompok & Presentasi Peta Pikiran",
+                    caption: "Melatih keberanian berpendapat dan kemampuan bekerja sama dalam menyusun hasil pengamatan IPAS."
+                },
+                {
+                    img: "https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=1200&q=80",
+                    badge: "B. Aktivitas Pembelajaran",
+                    title: "Praktik Menulis Kreatif & Ilustrasi Cerita",
+                    caption: "Peserta didik menuangkan imajinasi mereka ke dalam buku cerita mini buatan tangan sendiri."
+                }
+            ],
+            prestasi: [
+                {
+                    img: "https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=1200&q=80",
+                    badge: "C. Kegiatan & Prestasi",
+                    title: "Pameran Karya Projek Penguatan Profil Pelajar Pancasila",
+                    caption: "Siswa mempresentasikan hasil karya daur ulang dan kebun herbal kepada orang tua dan warga sekolah."
+                },
+                {
+                    img: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1200&q=80",
+                    badge: "C. Kegiatan & Prestasi",
+                    title: "Berbagi Praktik Baik di Forum Komunitas Belajar",
+                    caption: "Ibu Dona Arianty memaparkan inovasi perangkat ajar berdiferensiasi bersama rekan guru SD."
+                },
+                {
+                    img: "https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=1200&q=80",
+                    badge: "C. Kegiatan & Prestasi",
+                    title: "Festival Literasi & Apresiasi Bintang Pembaca",
+                    caption: "Pemberian apresiasi kepada peserta didik yang konsisten membaca dan merangkum buku setiap bulan."
+                }
+            ]
+        };
+
+        // State Aplikasi
+        let currentPraktikFilter = 'Semua';
+        let currentFaseFilter = 'Semua';
+        let currentGalleryCat = 'kebersamaan';
+        let currentSlideIdx = 0;
+        let carouselInterval = null;
+        let isCarouselPaused = false;
+
+        // --- 2. NAVIGASI SPA ---
+        function navigateTo(sectionId) {
+            // Sembunyikan semua section
+            document.querySelectorAll('.page-section').forEach(sec => {
+                sec.classList.add('hidden');
+            });
+
+            // Tampilkan section tujuan
+            const target = document.getElementById(`section-${sectionId}`);
+            if (target) {
+                target.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // Update styling tombol navigasi desktop
+            document.querySelectorAll('.nav-link').forEach(btn => {
+                if (btn.dataset.nav === sectionId) {
+                    btn.classList.add('text-deepgreen', 'bg-cream');
+                    btn.classList.remove('text-charcoal/80');
+                } else {
+                    btn.classList.remove('text-deepgreen', 'bg-cream');
+                    btn.classList.add('text-charcoal/80');
+                }
+            });
+
+            // Update styling tombol navigasi mobile
+            document.querySelectorAll('.mobile-nav-link').forEach(btn => {
+                if (btn.dataset.nav === sectionId) {
+                    btn.classList.add('text-deepgreen', 'bg-cream');
+                    btn.classList.remove('text-charcoal/80');
+                } else {
+                    btn.classList.remove('text-deepgreen', 'bg-cream');
+                    btn.classList.add('text-charcoal/80');
+                }
+            });
+
+            lucide.createIcons();
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // --- 3. RENDER KONTEN BERANDA ---
+        function renderHomeFeatured() {
+            const container = document.getElementById('home-featured-grid');
+            if (!container) return;
+
+            const featuredItems = [
+                {
+                    type: 'Praktik Baik',
+                    badgeColor: 'bg-deepgreen text-cream',
+                    title: praktikBaikData[0].title,
+                    desc: praktikBaikData[0].summary,
+                    img: praktikBaikData[0].image,
+                    action: `openPraktikModal(${praktikBaikData[0].id})`
+                },
+                {
+                    type: 'Artikel & Refleksi',
+                    badgeColor: 'bg-gold text-deepgreen',
+                    title: artikelData[0].title,
+                    desc: artikelData[0].excerpt,
+                    img: artikelData[0].image,
+                    action: `openArtikelModal(${artikelData[0].id})`
+                },
+                {
+                    type: 'Praktik Baik',
+                    badgeColor: 'bg-deepgreen text-cream',
+                    title: praktikBaikData[1].title,
+                    desc: praktikBaikData[1].summary,
+                    img: praktikBaikData[1].image,
+                    action: `openPraktikModal(${praktikBaikData[1].id})`
+                }
+            ];
+
+            container.innerHTML = featuredItems.map(item => `
+                <article onclick="${item.action}" class="cursor-pointer group bg-white rounded-3xl overflow-hidden border border-sage/20 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                    <div class="aspect-[16/10] overflow-hidden relative bg-cream">
+                        <img src="${item.img}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-semibold ${item.badgeColor}">${item.type}</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-deepgreen group-hover:text-gold transition-colors line-clamp-2">${item.title}</h3>
+                            <p class="text-sm text-charcoal/75 mt-2 line-clamp-3 leading-relaxed">${item.desc}</p>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-deepgreen group-hover:text-gold pt-2">
+                            Baca Selengkapnya <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </span>
+                    </div>
+                </article>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // --- 4. RENDER PRAKTIK BAIK ---
+        function filterPraktik(category) {
+            currentPraktikFilter = category;
+            document.querySelectorAll('.praktik-filter-btn').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.className = 'praktik-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-deepgreen text-cream shadow-sm transition-all';
+                } else {
+                    btn.className = 'praktik-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-charcoal/80 border border-sage/30 hover:bg-cream transition-all';
+                }
+            });
+            renderPraktik();
+        }
+
+        function renderPraktik() {
+            const grid = document.getElementById('praktik-grid');
+            const filtered = currentPraktikFilter === 'Semua'
+                ? praktikBaikData
+                : praktikBaikData.filter(item => item.category === currentPraktikFilter);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-charcoal/60">Belum ada praktik baik pada kategori ini.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(item => `
+                <div onclick="openPraktikModal(${item.id})" class="cursor-pointer group bg-white rounded-3xl overflow-hidden border border-sage/20 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                    <div class="aspect-[16/10] overflow-hidden relative bg-cream">
+                        <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/95 text-deepgreen text-xs font-semibold shadow-sm">${item.category}</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <span class="text-xs font-medium text-gold">${item.kelas}</span>
+                            <h3 class="text-xl font-bold text-deepgreen mt-1 group-hover:text-gold transition-colors">${item.title}</h3>
+                            <p class="text-sm text-charcoal/75 mt-2 line-clamp-3 leading-relaxed">${item.summary}</p>
+                        </div>
+                        <div class="pt-3 border-t border-sage/15 flex items-center justify-between text-xs font-semibold text-deepgreen">
+                            <span>Lihat Detail & Refleksi</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4 text-gold"></i>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function openPraktikModal(id) {
+            const item = praktikBaikData.find(p => p.id === id);
+            if (!item) return;
+
+            document.getElementById('mp-img').src = item.image;
+            document.getElementById('mp-cat').textContent = item.category;
+            document.getElementById('mp-title').textContent = item.title;
+            document.getElementById('mp-meta').textContent = `${item.kelas} · Oleh Dona Arianty, S.Pd.`;
+            document.getElementById('mp-bg').textContent = item.background;
+            document.getElementById('mp-goal').textContent = item.goal;
+            document.getElementById('mp-steps').innerHTML = item.steps.map((s, idx) => `<p><strong>Langkah ${idx + 1}:</strong> ${s}</p>`).join('');
+            document.getElementById('mp-impact').textContent = item.impact;
+            document.getElementById('mp-reflection').textContent = `"${item.reflection}"`;
+
+            document.getElementById('modal-praktik').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        // --- 5. RENDER PERANGKAT AJAR ---
+        function setFaseFilter(fase) {
+            currentFaseFilter = fase;
+            document.querySelectorAll('.fase-btn').forEach(btn => {
+                if (btn.dataset.fase === fase) {
+                    btn.className = 'fase-btn px-3 py-1 rounded-xl text-xs font-medium bg-deepgreen text-cream';
+                } else {
+                    btn.className = 'fase-btn px-3 py-1 rounded-xl text-xs font-medium bg-cream text-deepgreen hover:bg-sage/20';
+                }
+            });
+            renderPerangkat();
+        }
+
+        function renderPerangkat() {
+            const grid = document.getElementById('perangkat-grid');
+            const query = document.getElementById('search-perangkat').value.toLowerCase();
+            const mapel = document.getElementById('filter-mapel').value;
+            const jenis = document.getElementById('filter-jenis').value;
+
+            const filtered = perangkatAjarData.filter(item => {
+                const matchQuery = item.title.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query);
+                const matchMapel = mapel === 'Semua' || item.mapel === mapel;
+                const matchJenis = jenis === 'Semua' || item.jenis === jenis;
+                const matchFase = currentFaseFilter === 'Semua' || item.fase === currentFaseFilter;
+                return matchQuery && matchMapel && matchJenis && matchFase;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-white rounded-3xl p-10 text-center border border-sage/20">
+                        <p class="font-serif text-lg font-bold text-deepgreen">Perangkat ajar tidak ditemukan</p>
+                        <p class="text-sm text-charcoal/70 mt-1">Coba ubah kata kunci pencarian atau atur ulang filter mata pelajaran/fase.</p>
+                    </div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(item => `
+                <div class="bg-white rounded-3xl p-6 border border-sage/20 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between space-y-5">
+                    <div class="space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="px-3 py-1 rounded-lg bg-cream text-deepgreen text-xs font-semibold">${item.jenis}</span>
+                            <span class="text-xs font-medium text-gold">${item.fase}</span>
+                        </div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-sage">${item.mapel}</p>
+                        <h3 class="text-lg font-bold text-deepgreen leading-snug">${item.title}</h3>
+                        <p class="text-sm text-charcoal/75 leading-relaxed">${item.desc}</p>
+                    </div>
+
+                    <div class="pt-4 border-t border-sage/15 flex items-center gap-2.5">
+                        <button onclick="openPreviewModal(${item.id})" class="flex-1 px-4 py-2.5 rounded-xl bg-cream text-deepgreen text-xs font-semibold hover:bg-sage/25 transition-colors flex items-center justify-center gap-1.5">
+                            <i data-lucide="eye" class="w-4 h-4"></i>
+                            <span>Pratinjau</span>
+                        </button>
+                        <button onclick="simulateDownload('${item.title.replace(/[^a-zA-Z0-9]/g, '_')}.pdf')" class="flex-1 px-4 py-2.5 rounded-xl bg-deepgreen text-cream text-xs font-semibold hover:bg-deepgreen/90 transition-colors flex items-center justify-center gap-1.5">
+                            <i data-lucide="download" class="w-4 h-4 text-gold"></i>
+                            <span>Unduh PDF</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function openPreviewModal(id) {
+            const item = perangkatAjarData.find(p => p.id === id);
+            if (!item) return;
+
+            document.getElementById('prev-badge').textContent = `${item.jenis} · ${item.mapel} · ${item.fase}`;
+            document.getElementById('prev-title').textContent = item.title;
+            document.getElementById('prev-desc').textContent = item.desc;
+            document.getElementById('prev-outline').innerHTML = item.outline.map(line => `<li>${line}</li>`).join('');
+
+            const cleanName = item.title.replace(/[^a-zA-Z0-9]/g, '_');
+            document.getElementById('prev-dl-pdf').onclick = () => simulateDownload(`${cleanName}.pdf`);
+            document.getElementById('prev-dl-doc').onclick = () => simulateDownload(`${cleanName}.docx`);
+
+            document.getElementById('modal-preview').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        // --- 6. GALERI CAROUSEL & LIGHTBOX ---
+        function switchGalleryCategory(cat) {
+            currentGalleryCat = cat;
+            currentSlideIdx = 0;
+
+            ['kebersamaan', 'pembelajaran', 'prestasi'].forEach(c => {
+                const btn = document.getElementById(`tab-gal-${c}`);
+                if (c === cat) {
+                    btn.className = 'gal-tab-btn px-5 py-3 rounded-2xl text-xs sm:text-sm font-semibold bg-deepgreen text-cream shadow-md transition-all flex items-center gap-2';
+                } else {
+                    btn.className = 'gal-tab-btn px-5 py-3 rounded-2xl text-xs sm:text-sm font-semibold bg-white text-deepgreen border border-sage/30 hover:bg-cream transition-all flex items-center gap-2';
+                }
+            });
+
+            updateCarouselDisplay();
+        }
+
+        function updateCarouselDisplay() {
+            const slides = galeriData[currentGalleryCat];
+            const slide = slides[currentSlideIdx];
+
+            document.getElementById('carousel-img').src = slide.img;
+            document.getElementById('carousel-badge').textContent = slide.badge;
+            document.getElementById('carousel-title').textContent = slide.title;
+            document.getElementById('carousel-caption').textContent = slide.caption;
+
+            const dotsContainer = document.getElementById('carousel-dots');
+            dotsContainer.innerHTML = slides.map((_, idx) => `
+                <button onclick="goToSlide(${idx})" aria-label="Slide ${idx + 1}" 
+                        class="h-2.5 rounded-full transition-all ${idx === currentSlideIdx ? 'w-8 bg-deepgreen' : 'w-2.5 bg-sage/40 hover:bg-sage'}">
+                </button>
+            `).join('');
+        }
+
+        function nextSlide() {
+            const slides = galeriData[currentGalleryCat];
+            currentSlideIdx = (currentSlideIdx + 1) % slides.length;
+            updateCarouselDisplay();
+        }
+
+        function prevSlide() {
+            const slides = galeriData[currentGalleryCat];
+            currentSlideIdx = (currentSlideIdx - 1 + slides.length) % slides.length;
+            updateCarouselDisplay();
+        }
+
+        function goToSlide(idx) {
+            currentSlideIdx = idx;
+            updateCarouselDisplay();
+        }
+
+        function startCarouselAutoplay() {
+            if (carouselInterval) clearInterval(carouselInterval);
+            carouselInterval = setInterval(() => {
+                if (!isCarouselPaused) {
+                    nextSlide();
+                }
+            }, 5000);
+        }
+
+        function pauseCarousel() { isCarouselPaused = true; }
+        function resumeCarousel() { isCarouselPaused = false; }
+
+        function openLightbox() {
+            const slide = galeriData[currentGalleryCat][currentSlideIdx];
+            document.getElementById('lb-img').src = slide.img;
+            document.getElementById('lb-title').textContent = slide.title;
+            document.getElementById('lb-caption').textContent = slide.caption;
+            document.getElementById('modal-lightbox').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        // --- 7. ARTIKEL & REFLEKSI ---
+        function renderArtikel() {
+            const grid = document.getElementById('artikel-grid');
+            grid.innerHTML = artikelData.map(art => `
+                <article class="bg-white rounded-3xl overflow-hidden border border-sage/20 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="aspect-[16/10] overflow-hidden relative bg-cream">
+                            <img src="${art.image}" alt="${art.title}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-cream/95 text-deepgreen text-xs font-semibold">${art.tag}</span>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-xs text-sage font-medium">${art.date} · Dona Arianty, S.Pd.</p>
+                            <h3 onclick="openArtikelModal(${art.id})" class="cursor-pointer text-xl font-bold text-deepgreen mt-1.5 hover:text-gold transition-colors">${art.title}</h3>
+                            <p class="text-sm text-charcoal/75 mt-2.5 leading-relaxed line-clamp-3">${art.excerpt}</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-3 border-t border-sage/15 flex items-center justify-between">
+                        <button onclick="openArtikelModal(${art.id})" class="text-xs font-semibold text-deepgreen hover:text-gold flex items-center gap-1">
+                            Baca Tulisan <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+                        </button>
+                        <button onclick="shareArticle()" class="p-2 rounded-xl text-charcoal/60 hover:bg-cream hover:text-deepgreen transition-colors" title="Bagikan Artikel">
+                            <i data-lucide="share-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function openArtikelModal(id) {
+            const art = artikelData.find(a => a.id === id);
+            if (!art) return;
+
+            document.getElementById('art-img').src = art.image;
+            document.getElementById('art-tag').textContent = art.tag;
+            document.getElementById('art-title').textContent = art.title;
+            document.getElementById('art-date').textContent = `${art.date} · Ditulis oleh Dona Arianty, S.Pd.`;
+            document.getElementById('art-body').innerHTML = art.content.map(p => `<p>${p}</p>`).join('');
+
+            document.getElementById('modal-artikel').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function shareArticle() {
+            const dummyUrl = window.location.href;
+            const tempInput = document.createElement('input');
+            tempInput.value = dummyUrl;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('Tautan berhasil disalin! Silakan bagikan kepada rekan guru.');
+        }
+
+        // --- 8. KONTAK & UNDUHAN ---
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('contact-name').value;
+            document.getElementById('contact-success').classList.remove('hidden');
+            showToast(`Terima kasih ${name}, pesan Anda telah terkirim kepada Ibu Dona.`);
+            e.target.reset();
+        }
+
+        function simulateDownload(filename) {
+            showToast(`Mengunduh "${filename}" — Semoga bermanfaat untuk pembelajaran di kelas!`);
+        }
+
+        // --- 9. DASHBOARD ADMIN (SIMULASI TAMBAH KONTEN REAL-TIME) ---
+        function toggleAdminModal() {
+            const modal = document.getElementById('modal-admin');
+            modal.classList.toggle('hidden');
+            updateAdminCounts();
+            lucide.createIcons();
+        }
+
+        function switchAdminTab(tabName) {
+            document.querySelectorAll('.adm-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`adm-panel-${tabName}`).classList.remove('hidden');
+
+            document.querySelectorAll('.adm-tab').forEach(btn => {
+                btn.className = 'adm-tab px-4 py-2 rounded-xl text-xs font-semibold bg-white text-deepgreen';
+            });
+            document.getElementById(`adm-tab-${tabName}`).className = 'adm-tab px-4 py-2 rounded-xl text-xs font-semibold bg-deepgreen text-cream';
+        }
+
+        function updateAdminCounts() {
+            document.getElementById('adm-count-praktik').textContent = praktikBaikData.length;
+            document.getElementById('adm-count-perangkat').textContent = perangkatAjarData.length;
+            document.getElementById('adm-count-artikel').textContent = artikelData.length;
+        }
+
+        function adminAddPraktik(e) {
+            e.preventDefault();
+            const newItem = {
+                id: Date.now(),
+                title: document.getElementById('adm-pb-title').value,
+                category: document.getElementById('adm-pb-cat').value,
+                kelas: "Sekolah Dasar · Baru Diterbitkan",
+                image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80",
+                summary: document.getElementById('adm-pb-bg').value,
+                background: document.getElementById('adm-pb-bg').value,
+                goal: "Menciptakan pengalaman belajar yang bermakna dan berpihak pada murid.",
+                steps: [document.getElementById('adm-pb-impact').value],
+                impact: document.getElementById('adm-pb-impact').value,
+                reflection: "Setiap langkah kecil perubahan di kelas membawa dampak besar bagi semangat belajar anak."
+            };
+            praktikBaikData.unshift(newItem);
+            renderPraktik();
+            renderHomeFeatured();
+            updateAdminCounts();
+            e.target.reset();
+            toggleAdminModal();
+            navigateTo('praktik');
+            showToast('Praktik Baik baru berhasil diterbitkan ke halaman publik!');
+        }
+
+        function adminAddPerangkat(e) {
+            e.preventDefault();
+            const newDoc = {
+                id: Date.now(),
+                title: document.getElementById('adm-pa-title').value,
+                mapel: document.getElementById('adm-pa-mapel').value,
+                jenis: document.getElementById('adm-pa-jenis').value,
+                fase: document.getElementById('adm-pa-fase').value,
+                desc: document.getElementById('adm-pa-desc').value,
+                outline: ["Tujuan Pembelajaran Kurikulum Merdeka", "Kegiatan Inti Pembelajaran Mendalam", "Lembar Kerja & Asesmen Formatif"]
+            };
+            perangkatAjarData.unshift(newDoc);
+            renderPerangkat();
+            updateAdminCounts();
+            e.target.reset();
+            toggleAdminModal();
+            navigateTo('perangkat');
+            showToast('Perangkat Ajar baru berhasil ditambahkan ke Perpustakaan Digital!');
+        }
+
+        function adminAddArtikel(e) {
+            e.preventDefault();
+            const bodyText = document.getElementById('adm-art-body').value;
+            const newArt = {
+                id: Date.now(),
+                title: document.getElementById('adm-art-title').value,
+                tag: document.getElementById('adm-art-tag').value,
+                date: "Baru saja diterbitkan",
+                image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80",
+                excerpt: bodyText.substring(0, 140) + "...",
+                content: bodyText.split('\n').filter(p => p.trim() !== '')
+            };
+            artikelData.unshift(newArt);
+            renderArtikel();
+            renderHomeFeatured();
+            updateAdminCounts();
+            e.target.reset();
+            toggleAdminModal();
+            navigateTo('artikel');
+            showToast('Artikel & Refleksi baru berhasil dipublikasikan!');
+        }
+
+        // --- 10. UTILITAS MODAL & TOAST ---
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'bg-deepgreen text-cream px-5 py-3.5 rounded-2xl shadow-xl border border-gold/40 text-xs sm:text-sm font-medium flex items-center gap-3 fade-in pointer-events-auto max-w-sm';
+            toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-gold shrink-0"></span><span>${message}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.4s ease';
+                setTimeout(() => toast.remove(), 400);
+            }, 3800);
+        }
+
+        // --- INISIALISASI SAAT HALAMAN DIMUAT ---
+        window.addEventListener('DOMContentLoaded', () => {
+            renderHomeFeatured();
+            renderPraktik();
+            renderPerangkat();
+            renderArtikel();
+            updateCarouselDisplay();
+            startCarouselAutoplay();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
